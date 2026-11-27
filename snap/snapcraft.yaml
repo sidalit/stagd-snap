@@ -1,0 +1,51 @@
+name: stagd
+base: core26
+version: '0.17.0'
+title: Stagd
+icon: snap/gui/stagd.png
+summary: Manage pull request preview environments from the terminal
+description: |
+  Stagd's CLI manages preview environments through the hosted Stagd
+  service or a configured Stagd API. It can validate project manifests,
+  manage previews and serve the Stagd MCP interface over standard I/O.
+license: Apache-2.0
+grade: stable
+confinement: strict
+website: https://stagd.dev/
+source-code:
+  - https://github.com/stagdhq/stagd
+  - https://github.com/sidalit/stagd-snap
+issues:
+  - https://github.com/stagdhq/stagd/issues
+  - https://github.com/sidalit/stagd-snap/issues
+contact: https://github.com/sidalit/stagd-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  stagd:
+    command: bin/stagd
+    environment:
+      XDG_CONFIG_HOME: $SNAP_USER_COMMON/.config
+    plugs:
+      - desktop
+      - home
+      - network
+
+parts:
+  stagd:
+    plugin: go
+    source: https://github.com/stagdhq/stagd.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    build-snaps:
+      - go/1.27/stable
+    build-environment:
+      - CGO_ENABLED: '0'
+    override-build: |
+      install -d "$CRAFT_PART_INSTALL/bin"
+      go build -mod=readonly -trimpath -ldflags "-s -w -X main.version=$SNAPCRAFT_PROJECT_VERSION" \
+        -o "$CRAFT_PART_INSTALL/bin/stagd" ./cmd/stagd
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/share/doc/stagd/LICENSE"
