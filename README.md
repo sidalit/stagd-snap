@@ -14,7 +14,7 @@
 
 [Getting Started](#getting-started) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
-Unofficial snap packaging for [Stagd](https://github.com/stagdhq/stagd).
+Unofficial snap packaging for [Stagd](https://github.com/stagdhq/stagd), a command-line client for managing pull request preview environments.
 
 </div>
 
