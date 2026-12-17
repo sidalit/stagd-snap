@@ -12,7 +12,7 @@
 [![Maintainer: sidaliteir](https://img.shields.io/badge/Maintainer-sidaliteir-2C8C3C?logo=snapcraft&logoColor=white)](https://snapcraft.io/publisher/sidaliteir)
 ![Architectures: amd64 and arm64](https://img.shields.io/badge/Architectures-amd64%20%7C%20arm64-2C8C3C?logo=linux&logoColor=white)
 
-[Getting Started](#getting-started) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
+[Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
 Unofficial snap packaging for [Stagd](https://github.com/stagdhq/stagd), a command-line client for managing pull request preview environments.
 
@@ -34,6 +34,10 @@ Sign in from the terminal and open the printed link.
 stagd login --no-browser
 stagd preview list
 ```
+
+## Configure
+
+There are no `snap set` options.
 
 ## Limitations
 
