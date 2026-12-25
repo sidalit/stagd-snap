@@ -5,9 +5,28 @@ title: Stagd
 icon: snap/gui/stagd.png
 summary: Manage pull request preview environments from the terminal
 description: |
-  Stagd's CLI manages preview environments through the hosted Stagd
-  service or a configured Stagd API. It can validate project manifests,
-  manage previews and serve the Stagd MCP interface over standard I/O.
+  Stagd manages pull request preview environments from the terminal, through
+  the hosted Stagd service or your own Stagd API. It can validate project
+  manifests, manage previews and serve the Stagd MCP interface over standard
+  I/O.
+
+  **Requirements**
+
+  You need an account on the hosted Stagd service or your own Stagd server.
+
+  **Getting started**
+
+  Sign in, open the printed link, then list your previews:
+
+     stagd login --no-browser
+     stagd preview list
+
+  To use it from an AI agent, set stagd as a stdio MCP server command in your
+  client, with mcp as its argument.
+
+  **Access**
+
+  Stagd can use projects in your home directory.
 license: Apache-2.0
 grade: stable
 confinement: strict
